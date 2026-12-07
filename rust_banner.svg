@@ -1,0 +1,131 @@
+<svg width="850" height="160" viewBox="0 0 850 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    
+    <pattern id="dotGrid" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#262c36" opacity="0.6" />
+    </pattern>
+
+    
+    <linearGradient id="rustBarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c93800" />
+      <stop offset="60%" stop-color="#F74C00" />
+      <stop offset="100%" stop-color="#ffb366" />
+    </linearGradient>
+
+    
+    <filter id="rust-electric-unified" filterUnits="userSpaceOnUse" x="-180" y="-180" width="1210" height="520">
+      <feTurbulence type="turbulence" baseFrequency="0.024" numOctaves="4" seed="5" result="noise1" />
+      <feOffset in="noise1" dx="0" dy="0" result="offNoise1">
+        <animate attributeName="dy" values="0; -120; 0" dur="5.6s" repeatCount="indefinite" />
+        <animate attributeName="dx" values="0; 110; 0" dur="5.0s" repeatCount="indefinite" />
+      </feOffset>
+
+      <feTurbulence type="turbulence" baseFrequency="0.035" numOctaves="3" seed="12" result="noise2" />
+      <feOffset in="noise2" dx="0" dy="0" result="offNoise2">
+        <animate attributeName="dx" values="0; -115; 0" dur="5.2s" repeatCount="indefinite" />
+        <animate attributeName="dy" values="0; 105; 0" dur="6.0s" repeatCount="indefinite" />
+      </feOffset>
+
+      <feComposite in="offNoise1" in2="offNoise2" operator="arithmetic" k1="0" k2="0.5" k3="0.5" k4="0" result="combinedNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="combinedNoise" scale="14" xChannelSelector="R" yChannelSelector="G" result="arc" />
+
+      
+      <feGaussianBlur in="arc" stdDeviation="4" result="glow" />
+
+      
+      <feComponentTransfer in="arc" result="hotCore">
+        <feFuncR type="linear" slope="1.2" intercept="0.04" />
+        <feFuncG type="linear" slope="1.45" intercept="0.08" />
+        <feFuncB type="linear" slope="1.1" intercept="0.02" />
+      </feComponentTransfer>
+
+      <feMerge>
+        <feMergeNode in="glow" />
+        <feMergeNode in="glow" />
+        <feMergeNode in="hotCore" />
+      </feMerge>
+    </filter>
+
+    <style>
+      .ring-outer {
+        transform-origin: 92px 80px;
+        animation: rotateSlow 22s linear infinite;
+      }
+      .ring-inner {
+        transform-origin: 92px 80px;
+        animation: rotateRev 14s linear infinite;
+      }
+      .status-dot {
+        animation: pulseDot 2.4s ease-in-out infinite;
+      }
+      .bar-shimmer {
+        animation: pulseBar 3.2s ease-in-out infinite;
+      }
+      @keyframes rotateSlow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes rotateRev {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
+      }
+      @keyframes pulseDot {
+        0%, 100% { opacity: 0.4; }
+        50% { opacity: 1; }
+      }
+      @keyframes pulseBar {
+        0%, 100% { opacity: 0.85; }
+        50% { opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="16" y="16" width="818" height="128" rx="14" fill="#0b0e14" />
+  <rect x="16" y="16" width="818" height="128" rx="14" fill="url(#dotGrid)" />
+
+  
+  <rect x="16" y="16" width="818" height="128" rx="14" stroke="#F74C00" stroke-opacity="0.28" stroke-width="1" />
+
+  
+  <rect x="16" y="16" width="818" height="128" rx="14" stroke="#F74C00" stroke-width="2.2" filter="url(#rust-electric-unified)" />
+
+  
+  <circle cx="92" cy="80" r="44" fill="#F74C00" opacity="0.08" />
+  <g class="ring-outer">
+    <circle cx="92" cy="80" r="39" stroke="#30363d" stroke-width="1.5" stroke-dasharray="4 6" />
+  </g>
+  <g class="ring-inner">
+    <circle cx="92" cy="80" r="30" stroke="#F74C00" stroke-width="3" stroke-dasharray="18 7" />
+  </g>
+  <circle cx="92" cy="80" r="22" fill="#0b0e14" stroke="#F74C00" stroke-width="1.5" />
+  <text x="92" y="87" text-anchor="middle" fill="#f0f6fc" font-family="&#39;JetBrains Mono&#39;, &#39;Fira Code&#39;, monospace" font-size="19" font-weight="800" letter-spacing="1">RS</text>
+
+  
+  <rect x="168" y="64" width="44" height="32" rx="7" fill="#F74C00" />
+  <text x="190" y="86" text-anchor="middle" fill="#0b0e14" font-family="&#39;JetBrains Mono&#39;, monospace" font-size="16" font-weight="900">#1</text>
+
+  <text x="226" y="89" fill="#F74C00" font-family="&#39;JetBrains Mono&#39;, &#39;Fira Code&#39;, monospace" font-size="26" font-weight="800" letter-spacing="3.5">
+    RUST
+  </text>
+  <text x="318" y="87" fill="#7d8590" font-family="&#39;JetBrains Mono&#39;, monospace" font-size="13" font-weight="600" letter-spacing="1.5">
+    // PRIMARY
+  </text>
+  <circle cx="414" cy="83" r="3.5" fill="#ffb366" class="status-dot" />
+
+  
+  <g transform="translate(518, 44)">
+    <text x="0" y="12" fill="#F74C00" font-family="&#39;JetBrains Mono&#39;, monospace" font-size="11" font-weight="800">01</text>
+    <text x="26" y="12" fill="#e6edf3" font-family="&#39;JetBrains Mono&#39;, monospace" font-size="11" font-weight="700" letter-spacing="1">RUST</text>
+    <rect x="78" y="3" width="210" height="10" rx="5" fill="#161b22" />
+    <rect x="78" y="3" width="210" height="10" rx="5" fill="url(#rustBarGrad)" class="bar-shimmer" />
+
+    <text x="0" y="41" fill="#484f58" font-family="&#39;JetBrains Mono&#39;, monospace" font-size="11" font-weight="700">02</text>
+    <rect x="26" y="32" width="262" height="8" rx="4" fill="#161b22" />
+    <rect x="26" y="32" width="95" height="8" rx="4" fill="#262c36" />
+
+    <text x="0" y="69" fill="#484f58" font-family="&#39;JetBrains Mono&#39;, monospace" font-size="11" font-weight="700">03</text>
+    <rect x="26" y="60" width="262" height="8" rx="4" fill="#161b22" />
+    <rect x="26" y="60" width="52" height="8" rx="4" fill="#1c2128" />
+  </g>
+</svg>
